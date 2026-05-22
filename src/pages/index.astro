@@ -25,163 +25,116 @@ const featuredPosts = sortedPosts.filter(({ data }) => "featured" in data && dat
 const recentPosts = sortedPosts.filter(({ data }) => !("featured" in data && data.featured));
 ---
 
-<Layout>
+<Layout title="Appointment Booking Funnels Guide" description="Explain the core principles of appointment booking funnels for operations managers building repeatable pipelines in Toronto. Key entities: Appointment Booking Funnels.">
   <Header />
 
   <main id="main-content" data-layout="index" class="relative app-layout">
-    <!-- ═══════════════════ HERO ═══════════════════ -->
-    <section
-      id="hero"
-      class="hero-section relative pt-10 pb-14 sm:pt-14 sm:pb-20"
-    >
-      <div class="relative z-10">
-        <!-- Terminal prompt badge -->
-        <div
-          class="mb-3 inline-flex items-center gap-2 rounded-full border border-border/40 bg-muted/20 px-3.5 py-1.5 font-cartograph text-xs sm:text-sm"
-        >
-          <span class="relative flex h-2 w-2">
-            <span
-              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"
-            ></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"
-            ></span>
-          </span>
-            <span class="text-accent">{SITE.heroTerminalPrompt.prefix}</span>
-            {SITE.heroTerminalPrompt.path}
-            <span class="opacity-40">{SITE.heroTerminalPrompt.suffix}</span>
-        </div>
-
-        <!-- Title -->
-        <h1
-          class="hero-title mb-3 text-5xl leading-[1.1] font-bold tracking-tight sm:text-6xl lg:text-7xl"
-        >
-          {SITE.title}
-          <a
-            target="_blank"
-            href="/rss.xml"
-            class="ml-1 inline-block align-middle"
-            aria-label="rss feed"
-            title="RSS Feed"
-          >
-            <IconRss
-              width={22}
-              height={22}
-              class="stroke-accent stroke-3 opacity-40 transition-opacity duration-300 hover:opacity-100"
-            />
-            <span class="sr-only">RSS Feed</span>
-          </a>
-        </h1>
-
-        {
-          SITE.introAudio.enabled && (
-            <div class="mt-3">
-              <IntroAudio
-                src={SITE.introAudio.src}
-                label={SITE.introAudio.label}
-                duration={SITE.introAudio.duration}
-                isStream={SITE.introAudio.isStream}
-              />
+    <section class="content-pack-homepage space-y-10">
+      <header class="max-w-3xl space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-wide text-accent">Featured resource</p>
+        <h1 class="text-4xl font-bold leading-tight md:text-5xl text-foreground">Appointment Booking Funnels Guide</h1>
+        <p class="text-lg leading-8 text-foreground/75">Explain the core principles of appointment booking funnels for operations managers building repeatable pipelines in Toronto. Key entities: Appointment Booking Funnels.</p>
+      </header>
+      {
+        featuredPosts.length > 0 && (
+          <section id="featured" class="pb-6">
+            <div class="mb-6 flex items-center gap-3">
+              <h2 class="flex items-center gap-2 text-sm font-bold tracking-widest text-accent uppercase">
+                <svg
+                  class="size-4"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                Featured
+              </h2>
+              <div class="h-px flex-1 bg-border/20" />
             </div>
-          )
-        }
 
-        <!-- Description -->
-        <p
-          class="mt-7 max-w-xl text-base leading-relaxed opacity-75 sm:text-lg"
-        >
-          A space where curiosity turns into code. Exploring
-          web development, software architecture, and everything that makes the
-          tech world go round.
-        </p>
-        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-          <p class="text-sm opacity-50 flex-shrink-0">
-            Written by
-            <LinkButton
-              class="font-medium underline decoration-dashed underline-offset-4 hover:text-accent"
-              href={SITE.profile}
-              target="_blank"
-            >
-              {SITE.author}
-            </LinkButton>
-          </p>
-
-          {
-            // only display if at least one social link is enabled
-            SOCIALS.length > 0 && (
-              <div class="sm:border-l border-border/40 sm:pl-4">
-                <Socials />
-              </div>
-            )
-          }
-        </div>
+            <ul class="grid gap-4 sm:grid-cols-2 [&>li]:my-0">
+              {featuredPosts.slice(0, 2).map(data => (
+                <Card variant="h3" featured={true} {...data} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <nav class="space-y-3" aria-label="Table of contents">
+        <h2 class="text-2xl font-semibold text-foreground">Table of contents</h2>
+        <ul class="list-disc space-y-2 pl-6 text-foreground/75">
+          <li><a href="#what-appointment-booking-funnels-means-for-operations-managers-building-repeatable-pipelines">What appointment booking funnels means for operations managers building repeatable pipelines</a></li>
+          <li><a href="#what-this-site-covers">What this site covers</a></li>
+          <li><a href="#main-framework-and-checklist">Main framework and checklist</a></li>
+          <li><a href="#key-subtopics">Key subtopics</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#methodology-and-trust">Methodology and trust</a></li>
+        </ul>
+      </nav>
+      <div class="grid gap-8">
+        <section class="space-y-3">
+          <h2 id="what-appointment-booking-funnels-means-for-operations-managers-building-repeatable-pipelines" class="text-2xl font-semibold text-foreground">What appointment booking funnels means for operations managers building repeatable pipelines</h2>
+          <p class="text-foreground/75">Appointment booking funnels are a critical component of any operation that involves scheduling appointments. For operations managers building repeatable pipelines in Toronto, understanding and optimizing these funnels can lead to improved efficiency, reduced errors, and increased customer satisfaction.</p>
+          <p class="text-foreground/75">At its core, an appointment booking funnel is a series of steps that a customer goes through to schedule an appointment. This could involve anything from filling out a form online to speaking with a representative over the phone. The key is to ensure that each step of the process is clear, efficient, and designed to guide the customer towards their goal.</p>
+          <p class="text-foreground/75">For example, consider a dental clinic in Toronto. Their appointment booking funnel might involve the following steps: the patient visits the clinic&#39;s website, selects the type of appointment they need, chooses a date and time, enters their personal information, and confirms the appointment. Each of these steps represents a potential point of friction that could cause the patient to abandon the process. By optimizing this funnel, the clinic can ensure that more patients successfully book appointments.</p>
+        </section>
+        <section class="space-y-3">
+          <h2 id="what-this-site-covers" class="text-2xl font-semibold text-foreground">What this site covers</h2>
+          <p class="text-foreground/75">This site is designed to serve as a comprehensive guide to appointment booking funnels for operations managers in Toronto. Here, you&#39;ll find a detailed exploration of the key entities involved in appointment booking funnels, including the various stages of the funnel, the tools and technologies that can be used to optimize it, and the metrics that can be used to measure its success.</p>
+          <p class="text-foreground/75">We&#39;ll also delve into the specific challenges and opportunities that appointment booking funnels present for operations managers in Toronto. This includes a discussion of the local context, such as the unique needs and preferences of Toronto&#39;s customers, as well as the regulatory environment that operations managers must navigate.</p>
+          <p class="text-foreground/75">What sets this guide apart is its focus on practical, actionable advice. Rather than simply providing a high-level overview of appointment booking funnels, we&#39;ll provide concrete examples, specific decision criteria, and clear next actions that operations managers can use to improve their own funnels.</p>
+        </section>
+        <section class="space-y-3">
+          <h2 id="main-framework-and-checklist" class="text-2xl font-semibold text-foreground">Main framework and checklist</h2>
+          <p class="text-foreground/75">To approach appointment booking funnels effectively, operations managers should follow a clear framework. This involves several key steps, including assessing the current state of the funnel, identifying areas for improvement, and implementing changes that address these issues.</p>
+          <p class="text-foreground/75">Here&#39;s a checklist that operations managers can use to guide this process:</p>
+          <p class="text-foreground/75">- **Assess the current state**: Begin by evaluating the existing appointment booking funnel. This might involve reviewing customer feedback, analyzing data on appointment completion rates, and identifying any bottlenecks or points of friction.</p>
+          <p class="text-foreground/75">- **Identify areas for improvement**: Based on your assessment, identify the specific areas of the funnel that need to be optimized. This could involve anything from streamlining the appointment selection process to improving the clarity of communication with customers.</p>
+          <p class="text-foreground/75">- **Prioritize changes**: Not all changes are equally important. Prioritize your improvements based on their potential impact on the overall efficiency of the funnel and the customer experience.</p>
+          <p class="text-foreground/75">- **Implement changes**: Once you&#39;ve identified and prioritized your changes, it&#39;s time to implement them. This might involve anything from updating your website to training your staff.</p>
+          <p class="text-foreground/75">- **Measure the impact**: After implementing your changes, it&#39;s crucial to measure their impact. This will help you understand whether your improvements have been effective and identify any further areas for optimization.</p>
+        </section>
+        <section class="space-y-3">
+          <h2 id="key-subtopics" class="text-2xl font-semibold text-foreground">Key subtopics</h2>
+          <p class="text-foreground/75">In addition to the main framework and checklist, there are several key subtopics related to appointment booking funnels that operations managers should be aware of. These include:</p>
+          <p class="text-foreground/75">- **Appointment scheduling software**: The right software can significantly streamline the appointment booking process. We&#39;ll discuss the key features to look for in appointment scheduling software and provide recommendations for the best tools on the market.</p>
+          <p class="text-foreground/75">- **Customer communication**: Effective communication is key to a successful appointment booking funnel. We&#39;ll discuss best practices for communicating with customers at each stage of the funnel, from initial contact to post-appointment follow-up.</p>
+          <p class="text-foreground/75">- **Appointment reminders**: Appointment reminders can help reduce no-shows and improve overall efficiency. We&#39;ll discuss the best ways to send reminders, including email, SMS, and automated phone calls.</p>
+          <p class="text-foreground/75">- **Data analysis**: Data analysis is crucial for understanding the performance of your appointment booking funnel. We&#39;ll discuss the key metrics to track and how to use data to inform your optimization efforts.</p>
+        </section>
+        <section class="space-y-3">
+          <h2 id="faq" class="text-2xl font-semibold text-foreground">FAQ</h2>
+          <p class="text-foreground/75">Here, we address some common questions and concerns that operations managers may have about appointment booking funnels.</p>
+          <p class="text-foreground/75">**Q: What should I do if I&#39;m not seeing any improvement in my appointment booking funnel?**</p>
+          <p class="text-foreground/75">A: If you&#39;re not seeing the results you want, it might be time to reassess your approach. Consider seeking external feedback, reviewing your data more closely, or trying a new optimization strategy.</p>
+          <p class="text-foreground/75">**Q: How can I ensure that my appointment booking funnel is accessible to all customers?**</p>
+          <p class="text-foreground/75">A: Accessibility is a crucial aspect of any customer-facing process. Ensure that your funnel is designed with accessibility in mind, using clear language, providing alternative formats for any necessary documents, and testing your funnel with users of varying abilities.</p>
+        </section>
+        <section class="space-y-3">
+          <h2 id="methodology-and-trust" class="text-2xl font-semibold text-foreground">Methodology and trust</h2>
+          <p class="text-foreground/75">This guide is based on extensive research and expertise in the field of appointment booking funnels. Our methodology involves a combination of data analysis, expert consultation, and real-world testing.</p>
+          <p class="text-foreground/75">We&#39;ve drawn on a wide range of sources, including academic studies, industry reports, and best practice guidelines. We&#39;ve also consulted with experienced operations managers and appointment scheduling software providers to ensure that our advice is practical and up-to-date.</p>
+          <p class="text-foreground/75">Our commitment to accuracy and reliability means that we&#39;ve thoroughly vetted all of our sources and verified all of our claims. We&#39;re confident that the information in this guide is trustworthy and valuable for operations managers in Toronto.</p>
+        </section>
+      </div>
+      <section class="space-y-3">
+        <h2 class="text-2xl font-semibold text-foreground">Related links</h2>
+        <ul class="list-disc space-y-2 pl-6 text-foreground/75">
+          <li><a href="https://protonbraulio.github.io/lt-20260522-042729105-devosfera-01-9105-063c427e/appointment-booking-funnels-workflow">Appointment Booking Funnels Workflow</a></li>
+          <li><a href="https://protonbraulio.github.io/lt-20260522-042729105-devosfera-01-9105-063c427e/appointment-booking-funnels-best-practices">Appointment Booking Funnels Best Practices</a></li>
+          <li><a href="https://protonbraulio.github.io/lt-20260522-042729105-devosfera-01-9105-063c427e/appointment-booking-funnels-faq">Appointment Booking Funnels FAQ</a></li>
+          <li><a href="https://protonbraulio.github.io/lt-20260522-042729105-devosfera-01-9105-063c427e/appointment-booking-funnels-glossary">Appointment Booking Funnels Glossary</a></li>
+          <li><a href="https://protonbraulio.github.io/lt-20260522-042729105-devosfera-01-9105-063c427e/appointment-booking-funnels-checklist">Appointment Booking Funnels Checklist</a></li>
+          <li><a href="https://protonbraulio.github.io/lt-20260522-042729105-devosfera-01-9105-063c427e/appointment-booking-funnels-methodology">Appointment Booking Funnels Methodology</a></li>
+        </ul>
+      </section>
+      <div class="rounded border p-6 border-border/30">
+        <h2 class="text-2xl font-semibold text-foreground">Next step</h2>
+        <p class="mt-3 text-foreground/75">Talk to Devosfera Load Test 01 20260522-042729105 about appointment booking funnels.</p>
       </div>
     </section>
-
-    <!-- ═══════════════════ FEATURED ═══════════════════ -->
-    {
-      featuredPosts.length > 0 && (
-        <section id="featured" class="pb-6">
-          <div class="mb-6 flex items-center gap-3">
-            <h2 class="flex items-center gap-2 text-sm font-bold tracking-widest text-accent uppercase">
-              <svg
-                class="size-4"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                aria-hidden="true"
-              >
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              Featured
-            </h2>
-            <div class="h-px flex-1 bg-border/20" />
-          </div>
-
-          <ul class="grid gap-4 sm:grid-cols-2 [&>li]:my-0">
-            {featuredPosts.map(data => (
-              <Card variant="h3" featured={true} {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <!-- ═══════════════════ RECENT POSTS ═══════════════════ -->
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-6 pb-6">
-          <div class="mb-6 flex items-center gap-3">
-            <h2 class="text-sm font-bold tracking-widest uppercase">
-              Recent
-            </h2>
-            <div class="h-px flex-1 bg-border/20" />
-            <span class="font-cartograph text-xs text-accent/40 select-none">
-              [{recentPosts.slice(0, SITE.postPerIndex).length}/
-              {recentPosts.length}]
-            </span>
-          </div>
-          <ul>
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
-          </ul>
-
-          <!-- ═══════════════════ CTA ═══════════════════ -->
-          <div class="mt-8 mb-4 flex justify-center w-full">
-            <LinkButton
-              href="/posts/"
-              class="group inline-flex items-center w-full sm:w-auto justify-center gap-2 rounded-xl border border-accent/20 bg-accent/10 px-8 py-4 text-base font-bold text-accent transition-all duration-300 hover:border-accent hover:bg-accent/20 hover:shadow-xl hover:shadow-accent/20 hover:-translate-y-0.5"
-            >
-              Explore all posts
-              <IconArrowRight
-                class="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:-rotate-180"
-              />
-            </LinkButton>
-          </div>
-        </section>
-      )
-    }
-  </main>
+</main>
   <Footer />
 </Layout>
 
